@@ -14,6 +14,8 @@ export const siteConfig = {
   siteUrl: "https://annaelia.com.cy",
   /** Show the "Our Space" photo collage */
   showGallery: true,
+  /** Show the live open/closed status under the doctor's name (hidden at the doctor's request) */
+  showOpenStatus: false,
   doctorName: {
     en: "Dr. Anna Elia, MD",
     el: "Δρ. Άννα Ηλία, MD",

@@ -69,19 +69,25 @@ export function Navbar({ copy, locale, onLocaleChange }: NavbarProps) {
             <span className="block text-sm font-semibold leading-tight text-ink sm:text-base">
               {siteConfig.doctorName[locale]}
             </span>
-            <span className="flex items-center gap-1.5 text-xs text-ink-muted">
-              {/* On small phones only the status fits under the name */}
-              <span className="hidden truncate min-[400px]:inline">{siteConfig.title[locale]}</span>
-              <span className="hidden min-[400px]:inline" aria-hidden>·</span>
-              {/* Live open/closed status from siteConfig.hours */}
-              <span
-                className={["inline-flex shrink-0 items-center gap-1 font-semibold", badge.text].join(" ")}
-                aria-live="polite"
-              >
-                <span className={["h-2 w-2 rounded-full", badge.dot].join(" ")} aria-hidden />
-                {badge.label}
+            {siteConfig.showOpenStatus ? (
+              <span className="flex items-center gap-1.5 text-xs text-ink-muted">
+                {/* On small phones only the status fits under the name */}
+                <span className="hidden truncate min-[400px]:inline">{siteConfig.title[locale]}</span>
+                <span className="hidden min-[400px]:inline" aria-hidden>·</span>
+                {/* Live open/closed status from siteConfig.hours */}
+                <span
+                  className={["inline-flex shrink-0 items-center gap-1 font-semibold", badge.text].join(" ")}
+                  aria-live="polite"
+                >
+                  <span className={["h-2 w-2 rounded-full", badge.dot].join(" ")} aria-hidden />
+                  {badge.label}
+                </span>
               </span>
-            </span>
+            ) : (
+              <span className="block truncate text-xs text-ink-muted">
+                {siteConfig.title[locale]}
+              </span>
+            )}
           </span>
         </a>
 
